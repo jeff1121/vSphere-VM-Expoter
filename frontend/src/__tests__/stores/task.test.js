@@ -109,5 +109,30 @@ describe('useTaskStore', () => {
       expect(result).toBeNull()
       expect(store.error).toBe('查詢任務狀態失敗')
     })
+
+    it('should preserve existing vmName when response omits vmName', async () => {
+      fetchTaskStatus.mockResolvedValue({ id: 'task-1', status: 'Completed', progress: 100 })
+
+      const store = useTaskStore()
+      store.tasks['task-1'] = { id: 'task-1', vmId: 'vm-1', vmName: 'MyVM', status: 'Running', progress: 50 }
+
+      const result = await store.refreshTask('session', 'task-1')
+
+      expect(result.vmName).toBe('MyVM')
+      expect(store.tasks['task-1'].vmName).toBe('MyVM')
+    })
+  })
+
+  describe('clearTasks', () => {
+    it('should clear tasks and error', () => {
+      const store = useTaskStore()
+      store.tasks = { 'task-1': { id: 'task-1', status: 'Running' } }
+      store.error = '一些錯誤'
+
+      store.clearTasks()
+
+      expect(store.tasks).toEqual({})
+      expect(store.error).toBe('')
+    })
   })
 })

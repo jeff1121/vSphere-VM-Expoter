@@ -6,6 +6,7 @@ module.exports = {
     es2021: true,
   },
   extends: ['eslint:recommended', 'plugin:vue/vue3-recommended'],
+  ignorePatterns: ['dist/**', 'coverage/**', 'src/vendor/**'],
   parserOptions: {
     ecmaVersion: 'latest',
     sourceType: 'module',

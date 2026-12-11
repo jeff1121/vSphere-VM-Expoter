@@ -7,6 +7,7 @@ const { mockPost } = vi.hoisted(() => ({
 
 vi.mock('../../services/apiClient', () => ({
   default: {
+    defaults: { baseURL: 'http://localhost:8080' },
     post: mockPost,
     interceptors: { response: { use: vi.fn() } }
   }
@@ -71,13 +72,33 @@ describe('useAuthStore', () => {
   })
 
   it('login: uses fallback error message when response has no message', async () => {
-    mockPost.mockRejectedValue(new Error('Network Error'))
+    mockPost.mockRejectedValue({ response: { data: {} } })
 
     const store = useAuthStore()
     const result = await store.login({ host: 'vcenter.local', username: 'admin', password: 'pass' })
 
     expect(result).toBe(false)
     expect(store.error).toBe('登入失敗')
+  })
+
+  it('login: shows unreachable backend message on network error', async () => {
+    mockPost.mockRejectedValue(new Error('Network Error'))
+
+    const store = useAuthStore()
+    const result = await store.login({ host: 'vcenter.local', username: 'admin', password: 'pass' })
+
+    expect(result).toBe(false)
+    expect(store.error).toContain('無法連線至後端 API')
+  })
+
+  it('login: uses string response data as error message', async () => {
+    mockPost.mockRejectedValue({ response: { data: '驗證失敗' } })
+
+    const store = useAuthStore()
+    const result = await store.login({ host: 'vcenter.local', username: 'admin', password: 'pass' })
+
+    expect(result).toBe(false)
+    expect(store.error).toBe('驗證失敗')
   })
 
   it('logout: clears state and removes localStorage entries', () => {

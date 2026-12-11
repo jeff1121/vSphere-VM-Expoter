@@ -25,12 +25,24 @@ export const useTaskStore = defineStore('tasks', {
     async refreshTask(sessionId, taskId) {
       try {
         const result = await fetchTaskStatus(sessionId, taskId)
-        this.tasks[taskId] = result
-        return result
+        // 合併舊資料以保留 vmName（後端回傳的 ExportTask 不含名稱）
+        const existing = this.tasks[taskId] || {}
+        const resolvedVmName = result.vmName || existing.vmName || result.vmId
+        this.tasks[taskId] = {
+          ...existing,
+          ...result,
+          ...(resolvedVmName ? { vmName: resolvedVmName } : {}),
+        }
+        return this.tasks[taskId]
       } catch (err) {
         this.error = err?.response?.data || '查詢任務狀態失敗'
         return null
       }
+    },
+    // 登出時清除任務，避免切換帳號殘留舊資料
+    clearTasks() {
+      this.tasks = {}
+      this.error = ''
     },
   },
 })

@@ -146,6 +146,21 @@ description: "Task list for vSphere VM Exporter implementation"
 
 ---
 
+## Phase 9: Frontend Modernization (`004-jqwidgets-glass-neo-ui`)
+
+**Purpose**: 以 jQWidgets v25.1.0 全面取代 Vuetify，建立離線友善的「毛玻璃 × 柔光新擬態」前端介面
+
+- [x] T043 [Frontend] 導入 jQWidgets v25.1.0 (`jqwidgets/` 與 `jqwidgets-vue3/`) 並修補 ESM 嚴格模式與 Vue 3 wrapper 相容性 (`globalize.js`、`vue_jqxinput`、`vue_jqxpasswordinput`、`vue_jqxbuttons`、`vue_jqxgrid`)
+- [x] T044 [Frontend] 移除 Vuetify 依賴與外部 CDN（改用本地系統字體、內嵌 SVG [AppIcon.vue](frontend/src/components/AppIcon.vue) 與 `jqx-icons`，更新 Nginx 字型快取）
+- [x] T045 [UI] 建構以 `jqx.fluent` 為基底的毛玻璃 × 柔光新擬態設計系統（[theme-tokens.css](frontend/src/styles/theme-tokens.css)、[jqx-glass-neo.css](frontend/src/styles/jqx-glass-neo.css)、[style.css](frontend/src/style.css)）
+- [x] T046 [Frontend] 重構 [App.vue](frontend/src/App.vue)、[LoginView.vue](frontend/src/views/LoginView.vue) 與 [DashboardView.vue](frontend/src/views/DashboardView.vue)（頂欄登出、KPI 摘要、`JqxGrid`、任務監控與 [TaskProgressBar.vue](frontend/src/components/TaskProgressBar.vue)、`JqxWindow` 關機確認、`JqxNotification` 即時通知）
+- [x] T047 [Frontend] 修補登入流程與狀態管理（排除 `/api/auth/login` 401 重載、明確區分後端未連線錯誤訊息、保留任務 `vmName` 與登出清理）
+- [x] T048 [UI] 修正工具列高度對齊（`40px` `border-box`）與 `JqxGrid` 分頁列右下緣裁切、進度條寬度自適應及手機版無橫向溢位
+- [x] T049 [Verify] 完成 `npm run lint`、`npm run build`、離線資源檢查與 Playwright 全流程互動及視覺截圖驗證
+- [x] T050 [Docs] 同步更新 [README.md](README.md)、[PLAN.md](PLAN.md)、[TASKS.md](TASKS.md) 與 [frontend/README.md](frontend/README.md)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

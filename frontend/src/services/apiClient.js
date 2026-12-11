@@ -10,8 +10,9 @@ const apiClient = axios.create({
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
-      // Clear local storage and redirect to login
+    const isLoginRequest = error.config?.url?.includes('/api/auth/login')
+    if (error.response && error.response.status === 401 && !isLoginRequest) {
+      // 非登入請求遇到 401 代表 Session 失效，清除狀態並導回登入頁
       localStorage.removeItem('vsphere-session')
       window.location.href = '/'
     }

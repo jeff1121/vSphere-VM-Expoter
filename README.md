@@ -6,16 +6,18 @@
 
 ## 功能特色
 
-*   **vSphere 整合**: 支援 vSphere 8+，可登入並列出 VM。
-*   **一鍵匯出**: 選擇 VM 後自動匯出為 OVA (若 VM 為開機狀態，將自動執行關機)。
+*   **vSphere 整合**: 支援 vSphere 8+，可登入並列出 VM（含頂欄連線狀態與登出控制）。
+*   **現代化離線介面**: 以 jQWidgets v25.1.0 (`jqx.fluent`) 搭配「毛玻璃 × 柔光新擬態」設計系統打造，零外部 CDN 依賴，支援桌面與手機瀏覽。
+*   **快速管理與篩選**: 儀表板提供 KPI 摘要、VM 名稱/ID 即時搜尋、電源狀態下拉篩選、容量單位自動換算 (`GB/TB`) 與數值排序。
+*   **安全匯出與關機**: 支援單列獨立狀態的 OVA 匯出，開機中 VM 關機前彈出二次確認視窗防誤觸。
 *   **Minio 儲存**: 匯出的檔案自動上傳至 Minio S3 相容儲存。
-*   **即時進度**: 網頁介面顯示匯出與上傳進度。
+*   **即時進度與通知**: 網頁介面顯示任務進度條與即時 Toast 通知。
 *   **下載連結**: 完成後提供直接下載連結。
 
 ## 技術堆疊
 
 *   **Backend**: .NET 8 (C#)
-*   **Frontend**: Vue 3 + Vuetify
+*   **Frontend**: Vue 3 + jQWidgets v25.1.0
 *   **Storage**: Minio
 *   **Container**: Docker
 
@@ -77,6 +79,10 @@ docker-compose up -d
 *   **查看後端日誌** (包含 OVF Tool 輸出):
     ```bash
     docker logs -f vsphere-backend
+    ```
+*   **本地前端開發**:
+    ```bash
+    cd frontend && npm run dev
     ```
 *   **重建特定服務** (例如修改前端後):
     ```bash
