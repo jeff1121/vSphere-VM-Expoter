@@ -27,7 +27,10 @@ export const useAuthStore = defineStore('auth', {
         return true
       } catch (err) {
         if (!err?.response) {
-          this.error = `無法連線至後端 API（${apiClient.defaults.baseURL}），請確認後端服務已啟動`
+          const baseUrl = apiClient.defaults?.baseURL || ''
+          this.error = baseUrl
+            ? `無法連線至後端 API（${baseUrl}），請確認後端服務已啟動`
+            : '無法連線至後端 API，請確認後端服務已啟動'
         } else {
           const data = err.response.data
           this.error = data?.message || (typeof data === 'string' && data) || '登入失敗'

@@ -27,10 +27,11 @@ export const useTaskStore = defineStore('tasks', {
         const result = await fetchTaskStatus(sessionId, taskId)
         // 合併舊資料以保留 vmName（後端回傳的 ExportTask 不含名稱）
         const existing = this.tasks[taskId] || {}
+        const resolvedVmName = result.vmName || existing.vmName || result.vmId
         this.tasks[taskId] = {
           ...existing,
           ...result,
-          vmName: result.vmName || existing.vmName || result.vmId,
+          ...(resolvedVmName ? { vmName: resolvedVmName } : {}),
         }
         return this.tasks[taskId]
       } catch (err) {
