@@ -1,0 +1,80 @@
+/* ========== 設計 Token：毛玻璃 × 柔光新擬態（科技亮色） ========== */
+:root {
+  /* 字體（全離線系統字體堆疊） */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei',
+    'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* 品牌色（對齊 logo：銀藍科技 + OVA 橘） */
+  --color-primary: #2563eb;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #1d4ed8;
+  --color-accent: #ea580c;
+  --color-accent-light: #f97316;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* 文字（對比度 >= 4.5:1） */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* 畫布 */
+  --bg-canvas: #e8eff8;
+  --bg-canvas-light: #f5f9ff;
+  --neo-base: #e9eff7;
+
+  /* 毛玻璃 */
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --glass-surface-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-blur: 18px;
+  --glass-shadow: 0 20px 50px rgba(30, 58, 110, 0.12), 0 4px 14px rgba(30, 58, 110, 0.06);
+
+  /* 柔光新擬態 */
+  --neo-raised: -5px -5px 12px rgba(255, 255, 255, 0.9), 6px 6px 14px rgba(120, 140, 175, 0.28);
+  --neo-raised-hover: -6px -6px 15px rgba(255, 255, 255, 0.95), 8px 8px 18px rgba(120, 140, 175, 0.34);
+  --neo-pressed: inset 3px 3px 8px rgba(120, 140, 175, 0.32), inset -3px -3px 8px rgba(255, 255, 255, 0.85);
+  --neo-inset: inset 3px 3px 7px rgba(120, 140, 175, 0.26), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+
+  /* ===== 覆寫 jQWidgets Fluent 變數 ===== */
+  --jqx-primary-rgb: 37, 99, 235;
+  --jqx-primary: rgb(var(--jqx-primary-rgb));
+  --jqx-border-radius: 12px;
+  --jqx-border: rgba(148, 163, 184, 0.35);
+  --jqx-background: transparent;
+  --jqx-surface: transparent;
+  --fluent-theme-primary: #2563eb;
+  --fluent-theme-dark-alt: #1d4ed8;
+  --fluent-theme-dark: #1e40af;
+  --fluent-btn-primary-bg: #2563eb;
+  --fluent-btn-primary-bg-hover: #1d4ed8;
+  --fluent-btn-primary-bg-active: #1e40af;
+  /* jqx.fluent.css 內含未編譯的 Sass 函式，改為合法 rgba */
+  --fluent-overlay-light: rgba(255, 255, 255, 0.4);
+  --fluent-overlay-dark: rgba(0, 0, 0, 0.4);
+}
+
+/* 預留暗色主題變數骨架（尚未啟用） */
+[data-theme='dark'] {
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+  --bg-canvas: #0f172a;
+  --bg-canvas-light: #1e293b;
+  --neo-base: #1b2538;
+  --glass-surface: rgba(30, 41, 59, 0.6);
+  --glass-surface-strong: rgba(30, 41, 59, 0.8);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --neo-raised: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 14px rgba(0, 0, 0, 0.45);
+  --neo-raised-hover: -5px -5px 12px rgba(255, 255, 255, 0.06), 8px 8px 18px rgba(0, 0, 0, 0.55);
+  --neo-pressed: inset 3px 3px 8px rgba(0, 0, 0, 0.5), inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --neo-inset: inset 3px 3px 7px rgba(0, 0, 0, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.04);
+}

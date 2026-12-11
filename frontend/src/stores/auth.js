@@ -26,7 +26,12 @@ export const useAuthStore = defineStore('auth', {
         
         return true
       } catch (err) {
-        this.error = err?.response?.data?.message || '登入失敗'
+        if (!err?.response) {
+          this.error = `無法連線至後端 API（${apiClient.defaults.baseURL}），請確認後端服務已啟動`
+        } else {
+          const data = err.response.data
+          this.error = data?.message || (typeof data === 'string' && data) || '登入失敗'
+        }
         return false
       } finally {
         this.loading = false
