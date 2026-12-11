@@ -33,8 +33,7 @@ Web 應用程式，協助維運人員從 **VMware vSphere 8+** 匯出虛擬機�
   <a href="#-技術棧">技術棧</a> •
   <a href="#-版本更新歷程">版本更新歷程</a> •
   <a href="#-快速開始">快速開始</a> •
-  <a href="#-開發測試與除錯">開發測試與除錯</a> •
-  <a href="#-開發原則與專案文件">專案文件</a>
+  <a href="#-開發測試與除錯">開發測試與除錯</a>
 </p>
 
 </div>
@@ -246,17 +245,3 @@ dotnet test backend/tests/Backend.Tests/Backend.Tests.csproj   # 執行 56 項 x
   docker compose -f docker/docker-compose.build.yml build frontend
   docker compose -f docker/docker-compose.yml up -d frontend
   ```
-
----
-
-## 📚 開發原則與專案文件
-
-本專案遵循 **MVP（最小可行性產品）** 原則，避免過度設計。詳細規範與開發文件請參閱：
-
-| 文件 | 說明 |
-| :--- | :--- |
-| [CONSTITUTION.md](CONSTITUTION.md) | 專案核心開發原則與架構憲章 |
-| [SPECIFICATION.md](SPECIFICATION.md) | 系統功能規格書 |
-| [PLAN.md](PLAN.md) | 實作計畫、設計系統決策與重構記錄 |
-| [TASKS.md](TASKS.md) | 階段性任務清單與驗收紀錄 |
-| [frontend/README.md](frontend/README.md) | 前端目錄結構、離線設計原則與常用指令說明 |
