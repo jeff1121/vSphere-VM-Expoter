@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/src/assets/logo.jpg" alt="vSphere VM Exporter Logo" width="120" />
+<img src="frontend/src/assets/logo.jpg" alt="vSphere VM Exporter Logo" width="360" />
 
 # vSphere VM Exporter
 
